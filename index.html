@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kumar Nishant – Chief Technology Officer | Blockchain & Web3</title>
+  <meta name="description" content="Kumar Nishant – Visionary CTO with 8+ years in Blockchain Architecture, Cryptography, and Web3 Innovation. Expert in EVM/Non-EVM chains, Layer 2 scaling, and RWA Tokenization." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── DESIGN TOKENS ─── */
+    :root {
+      --blue-dark:   #0a1628;
+      --blue-mid:    #0d2045;
+      --blue:        #1a56db;
+      --blue-light:  #3b8af7;
+      --blue-glow:   rgba(26,86,219,0.18);
+      --blue-border: rgba(59,138,247,0.35);
+      --col-left-bg: #0e1c38;
+      --col-right-bg:#f7f9fc;
+      --text-dark:   #0f172a;
+      --text-mid:    #334155;
+      --text-light:  #64748b;
+      --text-white:  #f1f5f9;
+      --text-blue:   #bfdbfe;
+      --gold:        #f59e0b;
+      --radius:      10px;
+      --radius-lg:   18px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #eef2f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text-dark);
+    }
+
+    /* ─── PRINT BUTTON ─── */
+    .print-fab {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      color: #fff;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 28px rgba(26,86,219,0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .print-fab:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(26,86,219,0.55); }
+
+    /* ─── PAGE WRAPPER ─── */
+    .page-wrapper {
+      max-width: 1040px;
+      margin: 40px auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(10,22,40,0.22);
+    }
+
+    /* ─── HEADER ─── */
+    .header {
+      background: linear-gradient(135deg, #0a1628 0%, #0d2045 60%, #112860 100%);
+      padding: 40px 48px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,138,247,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: 30%;
+      width: 250px; height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(26,86,219,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .header-left { flex: 1; min-width: 240px; }
+
+    .name-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, rgba(59,138,247,0.2), rgba(26,86,219,0.1));
+      border: 1px solid rgba(59,138,247,0.3);
+      border-radius: 100px;
+      padding: 4px 14px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: #93c5fd;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-name {
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+    .hero-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #60a5fa;
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+    .hero-summary {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.75;
+      max-width: 520px;
+    }
+    .hero-summary strong { color: #bfdbfe; }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 220px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px 22px;
+      backdrop-filter: blur(8px);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-item:hover { color: #60a5fa; }
+    .contact-icon {
+      width: 28px;
+      height: 28px;
+      background: rgba(59,138,247,0.15);
+      border: 1px solid rgba(59,138,247,0.3);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+
+    /* ─── STATS RIBBON ─── */
+    .stats-ribbon {
+      background: linear-gradient(90deg, #1a56db, #3b8af7, #60a5fa, #3b8af7);
+      background-size: 300% 100%;
+      animation: ribbonShift 6s ease-in-out infinite;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 14px 48px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    @keyframes ribbonShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .stat-item {
+      text-align: center;
+      color: white;
+    }
+    .stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      display: block;
+      line-height: 1;
+    }
+    .stat-lbl {
+      font-size: 11px;
+      opacity: 0.85;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    /* ─── BODY: TWO-COLUMN LAYOUT ─── */
+    .body-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 600px;
+    }
+
+    /* ── LEFT COLUMN ── */
+    .col-left {
+      background: linear-gradient(180deg, #0e1c38 0%, #0a1628 100%);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .left-section-title {
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #60a5fa;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(59,138,247,0.25);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .left-section-title::before {
+      content: '';
+      display: inline-block;
+      width: 18px;
+      height: 2px;
+      background: #3b8af7;
+      border-radius: 1px;
+    }
+
+    /* Core Competencies */
+    .competency-item {
+      margin-bottom: 12px;
+    }
+    .competency-cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: #bfdbfe;
+      margin-bottom: 4px;
+    }
+    .competency-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .ctag {
+      font-size: 10.5px;
+      background: rgba(59,138,247,0.12);
+      border: 1px solid rgba(59,138,247,0.25);
+      border-radius: 5px;
+      padding: 2px 7px;
+      color: #93c5fd;
+      font-family: 'JetBrains Mono', monospace;
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .ctag:hover {
+      background: rgba(59,138,247,0.25);
+      border-color: #3b8af7;
+      color: #bfdbfe;
+    }
+    .ctag.highlight { border-color: rgba(245,158,11,0.4); color: #fcd34d; background: rgba(245,158,11,0.08); }
+    .ctag.green { border-color: rgba(52,211,153,0.4); color: #6ee7b7; background: rgba(52,211,153,0.08); }
+
+    /* Education */
+    .edu-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .edu-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #3b8af7;
+      flex-shrink: 0;
+      margin-top: 5px;
+      box-shadow: 0 0 8px rgba(59,138,247,0.5);
+    }
+    .edu-degree-left { font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 2px; }
+    .edu-institution { font-size: 12px; color: #60a5fa; margin-bottom: 2px; }
+    .edu-meta { font-size: 11px; color: #475569; font-family: 'JetBrains Mono', monospace; }
+
+    /* Personal Details */
+    .pd-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 12px;
+    }
+    .pd-label { color: #64748b; font-weight: 600; }
+    .pd-value { color: #cbd5e1; }
+
+    /* Advisory */
+    .advisory-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: flex-start;
+    }
+    .advisory-icon {
+      width: 28px; height: 28px;
+      background: rgba(245,158,11,0.15);
+      border: 1px solid rgba(245,158,11,0.3);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .advisory-org { font-size: 12px; font-weight: 700; color: #e2e8f0; }
+    .advisory-role-left { font-size: 11px; color: #f59e0b; }
+    .advisory-period { font-size: 10.5px; color: #475569; font-family: 'JetBrains Mono', monospace; }
+
+    /* ── RIGHT COLUMN ── */
+    .col-right {
+      background: #f7f9fc;
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* Section headers (right col) */
+    .right-section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .right-section-icon {
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .rsi-blue { background: rgba(26,86,219,0.12); }
+    .rsi-gold { background: rgba(245,158,11,0.12); }
+    .rsi-green { background: rgba(16,185,129,0.12); }
+
+    .right-section-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.3px;
+    }
+
+    /* Professional Profile */
+    .profile-text {
+      font-size: 14.5px;
+      color: var(--text-mid);
+      line-height: 1.8;
+    }
+    .profile-text strong { color: var(--text-dark); font-weight: 700; }
+
+    /* Experience Cards */
+    .exp-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 14px;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .exp-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--blue-light), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .exp-card:hover {
+      border-color: var(--blue-border);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(26,86,219,0.10);
+    }
+    .exp-card:hover::before { opacity: 1; }
+
+    .exp-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .exp-role {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .exp-company {
+      font-size: 13px;
+      color: var(--blue);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .exp-date {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      border-radius: 100px;
+      padding: 3px 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .bullet-list { list-style: none; padding: 0; margin-top: 10px; }
+    .bullet-list li {
+      font-size: 13.5px;
+      color: var(--text-mid);
+      padding: 4px 0 4px 18px;
+      position: relative;
+      line-height: 1.65;
+    }
+    .bullet-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+      font-size: 11px;
+      top: 6px;
+    }
+    .bullet-list li strong { color: var(--text-dark); }
+
+    /* ─── INLINE PROJECTS (inside exp cards) ─── */
+    .inline-projects {
+      margin-top: 14px;
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 12px;
+    }
+    .ip-label {
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .ip-item {
+      font-size: 12.5px;
+      color: var(--text-mid);
+      line-height: 1.6;
+      margin-bottom: 7px;
+      padding-left: 10px;
+      border-left: 2px solid rgba(26,86,219,0.2);
+    }
+    .ip-name {
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-right: 6px;
+    }
+    .ip-stack {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--blue);
+      background: rgba(26,86,219,0.06);
+      border-radius: 4px;
+      padding: 1px 6px;
+      margin-right: 6px;
+      opacity: 0.9;
+    }
+
+    /* ─── PROJECTS GRID ─── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .proj-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+    .proj-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(26,86,219,0.05) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    .proj-card:hover {
+      border-color: var(--blue-border);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(26,86,219,0.11);
+    }
+    .proj-card:hover::after { opacity: 1; }
+    .proj-emoji { font-size: 26px; margin-bottom: 8px; }
+    .proj-name { font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .proj-tech {
+      font-size: 10.5px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--blue);
+      margin-bottom: 8px;
+      opacity: 0.85;
+    }
+    .proj-desc { font-size: 12.5px; color: var(--text-mid); line-height: 1.6; }
+    .proj-highlights { margin-top: 8px; }
+    .proj-highlight {
+      font-size: 11.5px;
+      color: var(--text-light);
+      padding: 2px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      line-height: 1.5;
+    }
+    .proj-highlight::before { content: '▸'; color: var(--blue); flex-shrink: 0; font-size: 9px; margin-top: 2px; opacity: 0.7; }
+
+    /* ─── SKILLS SECTION ─── */
+    .skills-section {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .skill-tag {
+      font-size: 12px;
+      border-radius: 7px;
+      padding: 4px 11px;
+      font-family: 'JetBrains Mono', monospace;
+      border: 1px solid;
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .skill-tag:hover { transform: translateY(-1px); }
+    .st-blue  { background: rgba(26,86,219,0.07); border-color: rgba(26,86,219,0.2); color: #1a56db; }
+    .st-gold  { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.3); color: #d97706; }
+    .st-green { background: rgba(16,185,129,0.07); border-color: rgba(16,185,129,0.25); color: #059669; }
+    .st-gray  { background: rgba(100,116,139,0.07); border-color: rgba(100,116,139,0.2); color: #475569; }
+
+    /* ─── PRINT STYLES ─── */
+    @media print {
+      body { background: #fff; }
+      .print-fab { display: none; }
+      .page-wrapper {
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        max-width: 100%;
+      }
+      .stats-ribbon { animation: none; }
+      .exp-card, .skills-section { break-inside: avoid; }
+      .exp-card:hover,
+      .exp-card:hover::before { transform: none; opacity: 0; box-shadow: none; }
+    }
+
+    @media (max-width: 780px) {
+      .body-grid { grid-template-columns: 1fr; }
+      .col-left { padding: 28px 24px; }
+      .header { padding: 28px 24px; }
+      .header-inner { flex-direction: column; }
+      .header-right { min-width: unset; }
+      .col-right { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<button class="print-fab" onclick="window.print()">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+    <polyline points="6 9 6 2 18 2 18 9"/>
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+    <rect x="6" y="14" width="12" height="8"/>
+  </svg>
+  Download PDF
+</button>
+
+<div class="page-wrapper">
+
+  <!-- ─── HEADER ─── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="name-badge">Chief Technology Officer</div>
+        <h1 class="hero-name">Kumar Nishant</h1>
+        <p class="hero-title">Blockchain Architect · Web3 Innovator · CTO</p>
+        <p class="hero-summary">
+          Visionary CTO with <strong>9+ years</strong> of experience specializing in Blockchain Architecture,
+          Cryptography, and Web3 Innovation. Proven track record scaling technical teams from <strong>&lt;50 to 500+</strong>
+          and driving revenue upwards of <strong>$12M annually</strong>. Expert in EVM &amp; Non-EVM chains,
+          Layer 2 scaling, and emerging trends like <strong>RWA Tokenization</strong>.
+          Currently leading Web3 business expansion in the <strong>MENA region</strong>.
+        </p>
+      </div>
+      <div class="header-right">
+        <a class="contact-item" href="mailto:nishant.mitra94@gmail.com">
+          <span class="contact-icon">✉</span>
+          nishant.mitra94@gmail.com
+        </a>
+        <a class="contact-item" href="tel:+971585569001">
+          <span class="contact-icon">📞</span>
+          +971 58 556 9001
+        </a>
+        <a class="contact-item" href="https://www.linkedin.com/in/defihokage/" target="_blank" rel="noopener">
+          <span class="contact-icon">in</span>
+          linkedin.com/in/defihokage
+        </a>
+        <a class="contact-item" href="https://github.com/nishant1307" target="_blank" rel="noopener">
+          <span class="contact-icon">⌥</span>
+          github.com/nishant1307
+        </a>
+        <span class="contact-item">
+          <span class="contact-icon">📍</span>
+          Dubai, United Arab Emirates
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── STATS RIBBON ─── -->
+  <div class="stats-ribbon">
+    <div class="stat-item">
+      <span class="stat-num">8+</span>
+      <span class="stat-lbl">Years Experience</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">500+</span>
+      <span class="stat-lbl">Engineers Scaled To</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">$10M+</span>
+      <span class="stat-lbl">Annual Revenue Driven</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">7+</span>
+      <span class="stat-lbl">Years at Antier Solutions</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">IIT</span>
+      <span class="stat-lbl">Kharagpur Alumnus</span>
+    </div>
+  </div>
+
+  <!-- ─── BODY TWO-COLUMN ─── -->
+  <div class="body-grid">
+
+    <!-- ── LEFT COLUMN ── -->
+    <aside class="col-left">
+
+      <!-- Core Competencies -->
+      <div>
+        <div class="left-section-title">Core Competencies</div>
+
+        <div class="competency-item">
+          <div class="competency-cat">Blockchain Protocols</div>
+          <div class="competency-tags">
+            <span class="ctag">Solidity</span>
+            <span class="ctag">Rust</span>
+            <span class="ctag">Golang</span>
+            <span class="ctag">Substrate</span>
+            <span class="ctag">Cosmos SDK</span>
+            <span class="ctag">Hyperledger</span>
+          </div>
+        </div>
+
+        <div class="competency-item">
+          <div class="competency-cat">L2 &amp; Scaling</div>
+          <div class="competency-tags">
+            <span class="ctag highlight">Polygon CDK</span>
+            <span class="ctag highlight">Arbitrum Orbit</span>
+            <span class="ctag highlight">OP Stack</span>
+            <span class="ctag highlight">ZK-Rollups</span>
+          </div>
+        </div>
+
+        <div class="competency-item">
+          <div class="competency-cat">Emerging Specialisations</div>
+          <div class="competency-tags">
+            <span class="ctag green">RWA Tokenization</span>
+            <span class="ctag green">Chain Abstraction</span>
+            <span class="ctag green">Account Abstraction (ERC-4337)</span>
+            <span class="ctag green">Modular Blockchains</span>
+            <span class="ctag green">AI × Blockchain</span>
+            <span class="ctag green">dVPN / DePIN</span>
+            <span class="ctag green">Cross-Chain Interoperability</span>
+            <span class="ctag green">Intent-Based Architecture</span>
+          </div>
+        </div>
+
+        <div class="competency-item">
+          <div class="competency-cat">Architecture</div>
+          <div class="competency-tags">
+            <span class="ctag">Microservices</span>
+            <span class="ctag">Cryptography</span>
+            <span class="ctag">DLT</span>
+            <span class="ctag">Smart Contract Security</span>
+          </div>
+        </div>
+
+        <div class="competency-item">
+          <div class="competency-cat">Full Stack &amp; DevOps</div>
+          <div class="competency-tags">
+            <span class="ctag">Node.js</span>
+            <span class="ctag">React</span>
+            <span class="ctag">MongoDB</span>
+            <span class="ctag">PostgreSQL</span>
+            <span class="ctag">GraphQL</span>
+            <span class="ctag">Docker</span>
+            <span class="ctag">Kubernetes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div>
+        <div class="left-section-title">Education</div>
+
+        <div class="edu-item">
+          <div class="edu-dot"></div>
+          <div>
+            <div class="edu-degree-left">B.Tech (Hons.)</div>
+            <div class="edu-institution">IIT Kharagpur</div>
+            <div class="edu-meta">May 2017 · GPA: 7.41</div>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-dot"></div>
+          <div>
+            <div class="edu-degree-left">AISSCE (Class XII)</div>
+            <div class="edu-institution">Ahlcon Public School</div>
+            <div class="edu-meta">2013 · 91.2%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Details -->
+      <div>
+        <div class="left-section-title">Personal Details</div>
+        <div class="pd-row">
+          <span class="pd-label">DOB</span>
+          <span class="pd-value">13/07/1995</span>
+        </div>
+        <div class="pd-row">
+          <span class="pd-label">Nationality</span>
+          <span class="pd-value">Indian</span>
+        </div>
+        <div class="pd-row" style="border:none">
+          <span class="pd-label">Languages</span>
+          <span class="pd-value">English · Hindi</span>
+        </div>
+      </div>
+
+      <!-- Advisory -->
+      <div>
+        <div class="left-section-title">Advisory</div>
+
+        <div class="advisory-item">
+          <div class="advisory-icon">🎓</div>
+          <div>
+            <div class="advisory-org">Upgrad (SME)</div>
+            <div class="advisory-role-left">Blockchain Mentor &amp; Content Curator</div>
+            <div class="advisory-period">Nov 2019 – Present</div>
+          </div>
+        </div>
+
+        <div class="advisory-item">
+          <div class="advisory-icon">🏛️</div>
+          <div>
+            <div class="advisory-org">ArtFi, Dubai</div>
+            <div class="advisory-role-left">Technical Consultant</div>
+            <div class="advisory-period">Sep 2023 – Dec 2023</div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ── RIGHT COLUMN ── -->
+    <main class="col-right">
+
+      <!-- Professional Profile -->
+      <section>
+        <div class="right-section-header">
+          <div class="right-section-icon rsi-blue">👤</div>
+          <h2 class="right-section-title">Professional Profile</h2>
+        </div>
+        <p class="profile-text">
+          Visionary Chief Technology Officer with <strong>8+ years</strong> of experience in the IT industry,
+          specializing in Blockchain Architecture, Cryptography, and Web3 Innovation.
+          Proven track record of scaling technical teams from <strong>&lt;50 to 500+</strong> and driving revenue
+          upwards of <strong>$10 million annually</strong>. Expert in orchestrating complex solutions across
+          <strong>EVM and Non-EVM chains</strong>, Layer 2 scaling, and emerging trends like
+          <strong>RWA Tokenization</strong>. Currently leading Web3 business expansion across the
+          <strong>MENA region</strong>.
+        </p>
+      </section>
+
+      <!-- Employment History -->
+      <section>
+        <div class="right-section-header">
+          <div class="right-section-icon rsi-blue">💼</div>
+          <h2 class="right-section-title">Employment History</h2>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Chief Technology Officer</div>
+              <div class="exp-company">Antier Solutions · Dubai, UAE</div>
+            </div>
+            <span class="exp-date">June 2025 – Present</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Relocated to Dubai to spearhead strategic expansion of <strong>Web3 business operations</strong> across the MENA region.</li>
+            <li>Architected and launched <strong>Solva Chain</strong>, a Chain Abstraction product facilitating cross-chain solvers using Intents.</li>
+            <li>Leading architecture for institutional-grade <strong>RWA solutions</strong> (Oasis Pro Markets, Black Tie Digital).</li>
+            <li>Driving technical pre-sales for government and enterprise projects focusing on <strong>regulatory-compliant infrastructure</strong>.</li>
+            <li>Established a local center of excellence for <strong>Layer 2 scaling</strong> and <strong>AI-Blockchain convergence</strong>.</li>
+          </ul>
+          <div class="inline-projects">
+            <div class="ip-label">Key Projects</div>
+            <div class="ip-item"><span class="ip-name">Solva Chain</span><span class="ip-stack">Golang · Cosmos SDK · Intent-based routing · Cross-chain solver network</span> — Chain abstraction layer enabling seamless cross-chain swaps via solver-based Intents architecture.</div>
+            <div class="ip-item"><span class="ip-name">Qubetics</span><span class="ip-stack">Rust · EVM · WASM · Bitcoin Chain Abstraction · Cosmos SDK · Solidity · dVPN</span> — World's first Layer 1 unifying Bitcoin, Ethereum, and Solana via native cross-chain interoperability. Architected QubeQode (AI-powered smart contract IDE), decentralized dVPN, non-custodial multi-chain wallet, and Solver Network for cross-chain settlement.</div>
+            <div class="ip-item"><span class="ip-name">Trillionipay</span><span class="ip-stack">Node.js · TypeScript · React Native · MySQL · Redis · RabbitMQ · Huawei CCE K8s</span> — Fintech super-app with commodity wallets, USDT custody (Liminal), prepaid cards (Paymentology), SIP savings, and Sumsub KYC. Physical gold &amp; silver redemptions are fulfilled via <strong>Dubai-based gold vault logistics</strong>, making the platform natively anchored to the UAE market.</div>
+            <div class="ip-item"><span class="ip-name">Sol Optim</span><span class="ip-stack">Next.js 14 · TypeScript · Tailwind CSS · NestJS · Jupiter API · Raydium API · Solana Wallet Adapter · Docker · EC2</span> — Solana DEX aggregator routing swaps across Jupiter &amp; Raydium with 8 wallet integrations (Phantom, Backpack, Ledger, WalletConnect), real-time auto-refreshing quotes, and retry-logic with exponential backoff for production resilience.</div>
+            <div class="ip-item"><span class="ip-name">Crypto Capillary</span><span class="ip-stack">React 19 · Vite · Tailwind CSS · React Router · Recharts · Framer Motion</span> — Shariah-compliant institutional wealth platform combining Bitcoin (growth layer) with physical Gold Electronic Receipts (stability anchor). Features investor dashboard, RM console, compliance audit engine, marketplace, and banking modules.</div>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Chief Technology Officer</div>
+              <div class="exp-company">Antier Solutions Pvt Ltd · Mohali, India</div>
+            </div>
+            <span class="exp-date">Dec 2021 – May 2025</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Led technical architecture and delivery of <strong>5irechain</strong> (Layer 1) and secure banking infrastructure for <strong>Pinelabs</strong>.</li>
+            <li>Expanded practice into <strong>Layer 2 (Polygon CDK, OP Stack)</strong> and GameFi, scaling the team from <strong>50 to 500+ developers</strong>.</li>
+            <li>Channelized engineering pre-sales contributing to annual revenues exceeding <strong>$12 million</strong>.</li>
+            <li>Instrumental in raising <strong>$3 million USD</strong> in external funding by leading technical due diligence, investor demos, and architecture validation for key portfolio clients.</li>
+          </ul>
+          <div class="inline-projects">
+            <div class="ip-label">Key Projects</div>
+            <div class="ip-item"><span class="ip-name">RockTournament</span><span class="ip-stack">NestJS · Socket.IO · Redis Streams · gRPC · BullMQ · AWS EKS · Aurora MySQL</span> — Distributed real-time gaming engine certified for 10,000+ concurrent users; Nx monorepo with 6 microservices, hybrid WebSocket/HTTP fallback, and multi-pod EKS deployment.</div>
+            <div class="ip-item"><span class="ip-name">RockTournament Settlement Layer</span><span class="ip-stack">Rust · Anchor · Solana · TypeScript SDK</span> — On-chain settlement with 100-match batch processing per tx, PDA-based replay protection, and top-8 tournament winner vectors stored on-chain.</div>
+            <div class="ip-item"><span class="ip-name">Sprintle / MPMS</span><span class="ip-stack">React · TypeScript · Node.js · PostgreSQL · Docker · AWS EC2 · Nginx</span> — Dual-mode project management SaaS (single-tenant whitelabel + multi-tenant) with sprint analytics, burndown charts, and dynamic white-label branding.</div>
+            <div class="ip-item"><span class="ip-name">IoT Fleet Management Platform</span><span class="ip-stack">Next.js · Node.js/Express · Flespi · WebSocket · Live GPS</span> — North India logistics fleet platform with real-time GPS, fuel theft anomaly detection, active geofencing, and driver trip analytics.</div>
+            <div class="ip-item"><span class="ip-name">LoyalArc</span><span class="ip-stack">React 18 · Vite · Express · TypeORM · PostgreSQL · Redis · BullMQ · FCM · Twilio</span> — Multi-tenant loyalty & rewards SaaS for F&amp;B/retail with punch-card campaigns, tiered points engine, and push/SMS/email notification workflows.</div>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Technical Lead</div>
+              <div class="exp-company">Antier Solutions Pvt Ltd · Mohali, India</div>
+            </div>
+            <span class="exp-date">Nov 2020 – Nov 2021</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Developed <strong>Peer Blockchain</strong> (Layer 0 via Parity Substrate) and <strong>Sara Money</strong> (Banking via Hyperledger Fabric).</li>
+            <li>Delivered multiple <strong>NFT &amp; DeFi projects</strong> including Bitborro (Lending) and Carbon Offset solutions.</li>
+          </ul>
+          <div class="inline-projects">
+            <div class="ip-label">Key Projects</div>
+            <div class="ip-item"><span class="ip-name">Peer Blockchain</span><span class="ip-stack">Rust · Parity Substrate · Golang · Polkadot SDK</span> — Layer 0 parachain built on Substrate enabling interoperability and custom consensus for enterprise blockchain networks.</div>
+            <div class="ip-item"><span class="ip-name">Sara Money</span><span class="ip-stack">Hyperledger Fabric · Node.js · CouchDB · Docker</span> — Permissioned banking blockchain for secure multi-party financial transactions with audit trail and regulatory compliance.</div>
+            <div class="ip-item"><span class="ip-name">Bitborro (DeFi Lending)</span><span class="ip-stack">Solidity · Ethereum · React · Node.js · The Graph</span> — Decentralized collateral-based lending protocol with on-chain liquidation triggers and ERC-20/NFT collateral support.</div>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Co-Founder &amp; CTO</div>
+              <div class="exp-company">Zubi Infotech Pvt Ltd · Delhi, India</div>
+            </div>
+            <span class="exp-date">Oct 2019 – Nov 2020</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Scaled team to <strong>40+</strong> and secured partnerships with <strong>WazirX</strong> and <strong>CoinDCX</strong>.</li>
+            <li>Built <strong>ZubiStudio</strong> micro-products (Z.Assess, Z.Events) using Python, Node.js, and React.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Technical Lead</div>
+              <div class="exp-company">Arthanium Networks</div>
+            </div>
+            <span class="exp-date">Mar 2019 – Apr 2020</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Architected <strong>private consortiums</strong> using <strong>zk-SNARKs</strong> and MERN stack for enterprise blockchain applications.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Blockchain Engineer</div>
+              <div class="exp-company">Xinfin Pte Ltd · Singapore</div>
+            </div>
+            <span class="exp-date">May 2018 – Mar 2019</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Contributed to core protocol development of <strong>XDPoSChain</strong> — XinFin's hybrid Layer 1 blockchain forked from go-ethereum with custom XDPoS consensus (108 KYC-verified masternodes).</li>
+            <li>Built <strong>TradeFinex</strong>, an open-standards trade finance portal enabling Beneficiaries, Financiers, and Suppliers to issue Digital Bonds, Invoice Factoring instruments, and R3 Corda bridges settled in XDC.</li>
+            <li>Developed <strong>MyContract.co</strong>, a no-code smart contract generation and ICO dashboard supporting ERC-20/223/721/888 token standards with integrated KYC/AML and ChainLink oracle support.</li>
+          </ul>
+          <div class="inline-projects">
+            <div class="ip-label">Key Projects</div>
+            <div class="ip-item"><span class="ip-name">XDPoSChain</span><span class="ip-stack">Golang · go-ethereum fork · Solidity · XDPoS Consensus · Docker · CI/CD</span> — Hybrid enterprise-grade Layer 1 blockchain with KYC-enforced masternode governance, privacy channel relays, and cross-chain bridges to Corda, Hyperledger &amp; Quorum (JP Morgan).</div>
+            <div class="ip-item"><span class="ip-name">TradeFinex</span><span class="ip-stack">PHP (CodeIgniter MVC) · MySQL · XDC Wallet API · Web3.js · Swagger</span> — Open-standards global trade &amp; finance protocol. Multi-stakeholder portal for Digital Bonds, Invoice Factoring, and settlement via XDC wallet under regulatory sandbox environment.</div>
+            <div class="ip-item"><span class="ip-name">MyContract.co</span><span class="ip-stack">Node.js · Express · PostgreSQL · Web3.js · Solidity · ERC-20/721/888 · ChainLink · Docker</span> — Token-as-a-Service (TaaS) platform for no-code smart contract creation, ICO launch, and asset tokenization. Supported ERC standards, KYC/AML workflows, and automated contract deployment on Ethereum &amp; XDC.</div>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Software Engineer</div>
+              <div class="exp-company">Blockchain Semantics</div>
+            </div>
+            <span class="exp-date">June 2017 – Apr 2018</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Designed <strong>Trade-Finance apps</strong> on Ethereum/Hyperledger and <strong>IoT supply chain solutions</strong>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section>
+        <div class="right-section-header">
+          <div class="right-section-icon rsi-green">⚙️</div>
+          <h2 class="right-section-title">Technical Skills</h2>
+        </div>
+        <div class="skills-section">
+          <div class="skills-grid">
+            <span class="skill-tag st-gold">Solidity</span>
+            <span class="skill-tag st-gold">Rust</span>
+            <span class="skill-tag st-gold">Golang</span>
+            <span class="skill-tag st-gold">Substrate / Parity</span>
+            <span class="skill-tag st-gold">Cosmos SDK</span>
+            <span class="skill-tag st-gold">Hyperledger Fabric</span>
+            <span class="skill-tag st-gold">Polygon CDK</span>
+            <span class="skill-tag st-gold">Arbitrum Orbit</span>
+            <span class="skill-tag st-gold">OP Stack</span>
+            <span class="skill-tag st-gold">ZK-Rollups</span>
+            <span class="skill-tag st-gold">RWA Tokenization</span>
+            <span class="skill-tag st-gold">ERC-4337 (AA)</span>
+            <span class="skill-tag st-blue">Node.js</span>
+            <span class="skill-tag st-blue">TypeScript</span>
+            <span class="skill-tag st-blue">NestJS</span>
+            <span class="skill-tag st-blue">React / Next.js</span>
+            <span class="skill-tag st-blue">React Native</span>
+            <span class="skill-tag st-blue">GraphQL</span>
+            <span class="skill-tag st-green">PostgreSQL</span>
+            <span class="skill-tag st-green">MongoDB</span>
+            <span class="skill-tag st-green">Redis</span>
+            <span class="skill-tag st-green">RabbitMQ</span>
+            <span class="skill-tag st-gray">Docker</span>
+            <span class="skill-tag st-gray">Kubernetes</span>
+            <span class="skill-tag st-gray">Microservices</span>
+            <span class="skill-tag st-gray">Smart Contract Security</span>
+            <span class="skill-tag st-gray">DeFi · NFT · GameFi</span>
+            <span class="skill-tag st-gray">zk-SNARKs</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ─── FOOTER ─── -->
+  <footer style="background: linear-gradient(135deg, #0a1628 0%, #0d2045 100%); padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+    <span style="font-size: 12px; color: #475569; font-family: 'JetBrains Mono', monospace;">Kumar Nishant · CTO · Dubai, UAE · nishant.mitra94@gmail.com</span>
+    <span style="font-size: 12px; color: #334155; font-family: 'JetBrains Mono', monospace;">Blockchain · Web3 · Layer 2 · MENA Expansion</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
